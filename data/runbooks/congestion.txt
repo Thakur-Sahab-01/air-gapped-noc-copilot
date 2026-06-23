@@ -1,0 +1,23 @@
+RUNBOOK: Bandwidth congestion on MPLS link
+
+Symptoms
+- Bandwidth utilization climbs steadily toward 90-100% of provisioned capacity.
+- Latency and jitter rise in proportion to utilization, especially during business hours.
+- Packet loss appears late, only once the link is fully saturated.
+
+Likely causes
+- Organic traffic growth outpacing provisioned capacity.
+- A large scheduled transfer, backup job, or replication task competing with production traffic.
+- Loss of a parallel/backup path, forcing more traffic onto this link (check recent topology changes).
+- Misconfigured QoS policy no longer prioritizing latency-sensitive traffic.
+
+Immediate mitigation
+1. Check QoS queues -- confirm voice/critical traffic is still in the priority queue.
+2. Identify the top talkers (NetFlow/sFlow) and see if a single host or job is responsible.
+3. If a parallel path is available, shift non-critical traffic to it temporarily.
+4. If utilization is sustained (not a one-off spike), open a capacity upgrade request -- this link
+   will likely saturate again within days.
+
+Longer-term fix
+- Re-baseline capacity planning thresholds; this link's growth trend suggests the current
+  provisioned bandwidth will be insufficient within the current planning cycle.

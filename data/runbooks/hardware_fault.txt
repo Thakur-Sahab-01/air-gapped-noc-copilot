@@ -1,0 +1,25 @@
+RUNBOOK: Hardware / control-plane fault
+
+Symptoms
+- Device CPU utilization climbing without a corresponding traffic/routing-churn explanation.
+- Chassis or line-card temperature trending upward.
+- Control-plane processes (routing protocols, management) becoming sluggish or unresponsive
+  as the trend progresses.
+
+Likely causes
+- Failing fan or blocked airflow causing thermal buildup.
+- A runaway process or memory leak consuming CPU.
+- Power supply instability causing the control plane to work harder to compensate.
+- Aging hardware nearing end of life.
+
+Immediate mitigation
+1. Check environmental sensors (fan status, intake/exhaust temperature) before assuming
+   a software cause.
+2. Identify the top CPU-consuming process; if it's a known routing protocol process churning
+   due to instability elsewhere, address that instability first.
+3. If temperature is the primary driver, consider a controlled failover to a redundant device
+   before it hits a thermal shutdown threshold.
+
+Longer-term fix
+- Schedule a hardware health check (fans, power supplies, line cards) during a maintenance window.
+- If this is an aging device, flag for replacement planning rather than repeated firefighting.

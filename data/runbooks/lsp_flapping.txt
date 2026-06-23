@@ -1,0 +1,24 @@
+RUNBOOK: MPLS LSP flapping
+
+Symptoms
+- Label-switched paths repeatedly rerouting (make-before-break reconvergence events).
+- Jitter and latency variance increase noticeably as traffic shifts between paths.
+- Often coincides with IGP (OSPF/ISIS) instability on transit hops, even when the
+  ingress/egress interfaces themselves look healthy.
+
+Likely causes
+- Instability in the underlying IGP topology the LSP's path is computed over.
+- A transit link flapping somewhere along the path (not necessarily on this device).
+- RSVP-TE resource reservation conflicts during high utilization periods.
+- Fast-reroute (FRR) repeatedly engaging and reverting on a marginal backup path.
+
+Immediate mitigation
+1. Trace the LSP's current path and check IGP adjacency stability on each transit hop.
+2. Check whether FRR is engaging -- if so, identify and fix the primary path issue rather
+   than relying on the backup indefinitely.
+3. If a specific transit link is implicated, treat that link's interface/IGP health as the
+   real root cause.
+
+Longer-term fix
+- Stabilize the underlying IGP topology before tuning LSP-specific parameters.
+- Review RSVP-TE bandwidth reservations if conflicts are recurring during peak hours.

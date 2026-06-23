@@ -1,0 +1,24 @@
+RUNBOOK: BGP peering instability
+
+Symptoms
+- BGP session(s) flapping -- repeated Established/Idle transitions to the same neighbor.
+- Brief reachability loss or route churn correlated with each flap.
+- Latency may spike briefly during reconvergence after each flap.
+
+Likely causes
+- Underlying physical/link-layer instability between the BGP peers (check interface errors
+  on the path first -- BGP flaps are often a symptom, not the root cause).
+- Hold-timer too aggressive for a path with variable latency.
+- Control-plane CPU exhaustion on one of the peers delaying keepalives.
+- A misconfigured route-map or filter being repeatedly applied/withdrawn.
+
+Immediate mitigation
+1. Check whether the flapping correlates with interface errors or CPU spikes on either peer --
+   if so, treat that as the root cause instead.
+2. Review BGP logs for the specific reset reason (hold-timer expired vs. notification received).
+3. Consider a temporary dampening policy to limit route churn while investigating, being mindful
+   that dampening can mask a real outage if applied too aggressively.
+
+Longer-term fix
+- If hold-timer expiry is the pattern, evaluate whether timers need adjusting for this path.
+- If CPU exhaustion is implicated, see the hardware fault runbook.

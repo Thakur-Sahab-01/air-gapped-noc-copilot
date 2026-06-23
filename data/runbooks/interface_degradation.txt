@@ -1,0 +1,23 @@
+RUNBOOK: Interface degradation (physical layer)
+
+Symptoms
+- Interface error counters (CRC errors, frame errors, alignment errors) climbing steadily.
+- Packet loss appears as errors accumulate, often before any utilization or routing symptom.
+- Jitter increases moderately as the interface retransmits or drops frames.
+
+Likely causes
+- Degrading or dirty fiber/copper connector.
+- Failing SFP/transceiver nearing end of life.
+- Damaged cable (bend radius exceeded, rodent damage, moisture ingress).
+- Duplex or speed mismatch introduced by a recent change.
+
+Immediate mitigation
+1. Pull interface error counters over the last 24h to confirm the trend isn't a one-off blip.
+2. Check for a duplex/speed mismatch against the connected device.
+3. If a redundant path exists, fail over proactively before the interface goes fully down.
+4. Stage a replacement SFP/cable for the next maintenance window.
+
+Longer-term fix
+- Schedule a physical inspection: clean/reseat connectors, replace the transceiver, and
+  inspect cable routing for physical stress points.
+- If this is a recurring pattern on the same port, consider the line card itself suspect.

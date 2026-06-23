@@ -1,0 +1,18 @@
+{
+  "target_30min": {
+    "roc_auc": 0.9765,
+    "avg_precision": 0.8351,
+    "train_positive_rate": 0.00617,
+    "test_positive_rate": 0.00826,
+    "n_train": 37440,
+    "n_test": 14400
+  },
+  "target_240min": {
+    "roc_auc": 0.7061,
+    "avg_precision": 0.4802,
+    "train_positive_rate": 0.04177,
+    "test_positive_rate": 0.05667,
+    "n_train": 37440,
+    "n_test": 14400
+  }
+}
