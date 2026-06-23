@@ -133,4 +133,3 @@ The system always falls back to the template backend automatically if Ollama isn
 
 ---
 
-*Built for Bharatiya Antariksh Hackathon 2026 · Challenge 13*
